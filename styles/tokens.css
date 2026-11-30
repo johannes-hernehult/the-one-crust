@@ -1,0 +1,93 @@
+/* === Local Fonts === */
+@font-face {
+    font-family: "Ringbearer";
+    src: url("../assets/fonts/ringbearer.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "IM Fell English";
+    src: url("../assets/fonts/im-fell-english-latin-400-normal.woff2")
+        format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "IM Fell English";
+    src: url("../assets/fonts/im-fell-english-latin-400-italic.woff2")
+        format("woff2");
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+/* === Root Variables === */
+:root {
+    /* Typography */
+    --font-title: "Ringbearer", Georgia, serif;
+    --font-body: "IM Fell English", Georgia, serif;
+
+    /* Bree (Light Mode) */
+    --primary-light: #6b8e6b;
+    --primary: #3d5a3c;
+    --primary-dark: #263b25;
+
+    --surface-1: #faf6ee;
+    --surface-2: #f0e8d8;
+    --surface-3: #e2d5be;
+
+    --secondary-light: #e8ae5b;
+    --secondary: #c87d28;
+    --secondary-dark: #965814;
+
+    --text-main: #231f1a;
+    --text-muted: #5c5346;
+
+    --scale-1: 0.125rem;
+    --scale-2: 0.25rem;
+    --scale-3: 0.5rem;
+    --scale-4: 0.875rem;
+    --scale-5: 1.125rem;
+    --scale-6: 1.5rem;
+    --scale-7: 2rem;
+    --scale-8: 3rem;
+
+    --text-sm: var(--scale-4);
+    --text-md: var(--scale-5);
+    --text-lg: var(--scale-6);
+
+    --title-sm: var(--scale-6);
+    --title-md: var(--scale-7);
+    --title-lg: var(--scale-8);
+
+    --padding-xs: var(--scale-1);
+    --padding-sm: var(--scale-2);
+    --padding-md: var(--scale-4);
+    --padding-lg: var(--scale-5);
+
+    --gap-sm: var(--scale-3);
+    --gap-md: var(--scale-5);
+    --gap-lg: var(--scale-6);
+}
+
+[data-theme="dark"] {
+    /* Mordor (Dark Mode) */
+    --primary-light: #ff6b3d;
+    --primary: #d9381e;
+    --primary-dark: #961f0c;
+
+    --surface-1: #121110;
+    --surface-2: #1e1b19;
+    --surface-3: #2e2926;
+
+    --secondary-light: #f5b841;
+    --secondary: #d48c1c;
+    --secondary-dark: #965e08;
+
+    --text-main: #f5efe6;
+    --text-muted: #a89f94;
+}
