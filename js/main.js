@@ -1,124 +1,192 @@
-function initCartCount() {
-    const cartCount = document.querySelector("[data-cart-count]");
-    if (!cartCount) return;
+(() => {
+    "use strict";
 
-    const storageKey = "the-one-crust-cart";
+    const CART_STORAGE_KEY = "the-one-crust-cart";
+    const THEME_STORAGE_KEY = "the-one-crust-theme";
 
-    function getCartCount() {
-        try {
-            const cart = JSON.parse(localStorage.getItem(storageKey) ?? "[]");
-            return Array.isArray(cart)
-                ? cart.reduce(
-                      (total, item) =>
-                          total + Math.max(0, Number(item?.quantity) || 0),
-                      0,
-                  )
-                : 0;
-        } catch {
-            return 0;
-        }
-    }
+    function isValidCartItem(item) {
+        if (!item || typeof item !== "object") return false;
 
-    function updateCartCount(count = getCartCount()) {
-        cartCount.textContent = String(count);
-        cartCount.closest("a")?.setAttribute(
-            "aria-label",
-            `Cart, ${count} ${count === 1 ? "item" : "items"}`,
+        const price = Number(item.price);
+        const quantity = Number(item.quantity);
+        return (
+            typeof item.id === "string" &&
+            typeof item.name === "string" &&
+            Number.isFinite(price) &&
+            price >= 0 &&
+            Number.isInteger(quantity) &&
+            quantity > 0
         );
     }
 
-    updateCartCount();
-    document.addEventListener("cartchange", (event) => {
-        updateCartCount(event.detail?.count);
-    });
-    window.addEventListener("storage", (event) => {
-        if (event.key === storageKey) updateCartCount();
-    });
-}
-
-function initCopyright() {
-    const yearEl = document.getElementById("copyright-year");
-    if (yearEl) {
-        yearEl.textContent = new Date().getFullYear();
-    }
-}
-
-function initTheme() {
-    const themeToggle = document.querySelector(".navbar__theme-toggle");
-    if (!themeToggle) return;
-
-    const root = document.documentElement;
-    const storageKey = "the-one-crust-theme";
-
-    function applyTheme(isDark) {
-        if (isDark) {
-            root.dataset.theme = "dark";
-        } else {
-            delete root.dataset.theme;
-        }
-        themeToggle.textContent = isDark ? "Dark mode" : "Light mode";
-        themeToggle.setAttribute("aria-pressed", String(isDark));
-    }
-
-    // The head script already set the theme; just sync the button state.
-    applyTheme(root.dataset.theme === "dark");
-
-    themeToggle.addEventListener("click", () => {
-        const isDark = root.dataset.theme !== "dark";
-        applyTheme(isDark);
+    function readCart() {
         try {
-            localStorage.setItem(storageKey, isDark ? "dark" : "light");
+            const rawCart = JSON.parse(
+                localStorage.getItem(CART_STORAGE_KEY) ?? "[]",
+            );
+            if (!Array.isArray(rawCart)) return [];
+
+            return rawCart.filter(isValidCartItem).map((item) => ({
+                id: item.id,
+                name: item.name,
+                price: Number(item.price),
+                quantity: Number(item.quantity),
+            }));
         } catch {
-            // Theme still applies for this page view.
+            return [];
         }
-    });
-
-    // Keep other open tabs in sync.
-    window.addEventListener("storage", (event) => {
-        if (event.key === storageKey) applyTheme(event.newValue === "dark");
-    });
-}
-
-function initNavigation() {
-    const navbar = document.querySelector(".navbar");
-    if (!navbar) return;
-
-    const menuToggle = navbar.querySelector(".navbar__toggle");
-    const navbarMenu = navbar.querySelector(".navbar__menu");
-    if (!menuToggle || !navbarMenu) return;
-
-    function setNavigationOpen(isOpen) {
-        navbarMenu.classList.toggle("is-open", isOpen);
-        menuToggle.setAttribute("aria-expanded", String(isOpen));
-        menuToggle.setAttribute(
-            "aria-label",
-            isOpen ? "Close navigation menu" : "Open navigation menu",
-        );
     }
 
-    navbar.classList.add("navbar--enhanced");
-    menuToggle.hidden = false;
-
-    menuToggle.addEventListener("click", () => {
-        setNavigationOpen(menuToggle.getAttribute("aria-expanded") !== "true");
-    });
-
-    navbarMenu.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => setNavigationOpen(false));
-    });
-
-    document.addEventListener("keydown", (event) => {
-        if (
-            event.key === "Escape" &&
-            menuToggle.getAttribute("aria-expanded") === "true"
-        ) {
-            setNavigationOpen(false);
-            menuToggle.focus();
+    function writeCart(cart) {
+        try {
+            localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+            return true;
+        } catch {
+            return false;
         }
-    });
-}
+    }
 
-initCopyright();
-initCartCount();
-initTheme();
-initNavigation();
+    function getCartItemCount(cart = readCart()) {
+        return cart.reduce((total, item) => total + item.quantity, 0);
+    }
+
+    window.TheOneCrust = {
+        cart: {
+            storageKey: CART_STORAGE_KEY,
+            read: readCart,
+            write: writeCart,
+            getItemCount: getCartItemCount,
+        },
+    };
+
+    function initCartCount() {
+        const cartCountElement = document.querySelector("[data-cart-count]");
+        if (!cartCountElement) return;
+
+        const cartLink = cartCountElement.closest("a");
+
+        function renderCartCount(count = getCartItemCount()) {
+            const safeCount =
+                Number.isInteger(count) && count >= 0
+                    ? count
+                    : getCartItemCount();
+            cartCountElement.textContent = String(safeCount);
+            cartLink?.setAttribute(
+                "aria-label",
+                `Cart, ${safeCount} ${safeCount === 1 ? "item" : "items"}`,
+            );
+        }
+
+        renderCartCount();
+
+        document.addEventListener("cartchange", (event) => {
+            renderCartCount(event.detail?.count);
+        });
+
+        window.addEventListener("storage", (event) => {
+            if (event.key === CART_STORAGE_KEY) renderCartCount();
+        });
+    }
+
+    function initCopyright() {
+        const yearElement = document.getElementById("copyright-year");
+        if (!yearElement) return;
+
+        yearElement.textContent = String(new Date().getFullYear());
+    }
+
+    function initTheme() {
+        const themeToggle = document.querySelector(".navbar__theme-toggle");
+        if (!themeToggle) return;
+
+        const root = document.documentElement;
+
+        function applyTheme(isDark) {
+            if (isDark) {
+                root.dataset.theme = "dark";
+            } else {
+                delete root.dataset.theme;
+            }
+            themeToggle.textContent = isDark ? "Dark mode" : "Light mode";
+            themeToggle.setAttribute("aria-pressed", String(isDark));
+            themeToggle.setAttribute(
+                "aria-label",
+                isDark
+                    ? "Dark mode: Mordor theme active. Switch to light mode"
+                    : "Light mode: Bree theme active. Switch to dark mode",
+            );
+        }
+
+        function persistTheme(isDark) {
+            try {
+                localStorage.setItem(
+                    THEME_STORAGE_KEY,
+                    isDark ? "dark" : "light",
+                );
+            } catch {
+                // Theme still applies for the current page view.
+            }
+        }
+
+        // The inline head script sets the initial theme; sync button state to match.
+        applyTheme(root.dataset.theme === "dark");
+
+        themeToggle.addEventListener("click", () => {
+            const nextIsDark = root.dataset.theme !== "dark";
+            applyTheme(nextIsDark);
+            persistTheme(nextIsDark);
+        });
+
+        // Keep other open tabs in sync.
+        window.addEventListener("storage", (event) => {
+            if (event.key === THEME_STORAGE_KEY) {
+                applyTheme(event.newValue === "dark");
+            }
+        });
+    }
+
+    function initNavigation() {
+        const navbar = document.querySelector(".navbar");
+        const menuToggle = navbar?.querySelector(".navbar__toggle");
+        const navbarMenu = navbar?.querySelector(".navbar__menu");
+        if (!navbar || !menuToggle || !navbarMenu) return;
+
+        function isMenuOpen() {
+            return menuToggle.getAttribute("aria-expanded") === "true";
+        }
+
+        function setNavigationOpen(isOpen) {
+            navbarMenu.classList.toggle("is-open", isOpen);
+            menuToggle.setAttribute("aria-expanded", String(isOpen));
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen ? "Close navigation menu" : "Open navigation menu",
+            );
+        }
+
+        navbar.classList.add("navbar--enhanced");
+        menuToggle.hidden = false;
+
+        menuToggle.addEventListener("click", () => {
+            setNavigationOpen(!isMenuOpen());
+        });
+
+        navbarMenu.addEventListener("click", (event) => {
+            if (event.target.closest("a")) {
+                setNavigationOpen(false);
+            }
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && isMenuOpen()) {
+                setNavigationOpen(false);
+                menuToggle.focus();
+            }
+        });
+    }
+
+    initCopyright();
+    initCartCount();
+    initTheme();
+    initNavigation();
+})();
