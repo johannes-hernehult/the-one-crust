@@ -15,7 +15,11 @@
         </script>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>The One Crust</title>
+        <meta
+            name="description"
+            content="The One Crust: wood-fired pizzas, sides, and drinks from our Bree hobbit hearth and Mordor half-orc ovens. Order pickup or book a table."
+        />
+        <title>The One Crust | Wood-Fired Pizza in Bree &amp; Mordor</title>
 
         <link rel="stylesheet" href="styles/reset.css" />
         <link rel="stylesheet" href="styles/tokens.css" />
@@ -35,15 +39,18 @@
                 <button
                     class="navbar__theme-toggle"
                     type="button"
-                    aria-label="Toggle dark mode"
+                    aria-label="Light mode: Bree theme active. Switch to dark mode"
                     aria-pressed="false"
                 >
-                    Dark mode
+                    Light mode
                 </button>
                 <div class="navbar__menu" id="navbar-menu">
-                    <a href="#menu" class="navbar__link navbar__link--menu"
-                        >Menu</a
+                    <a
+                        href="#menu"
+                        class="navbar__link navbar__link--menu"
                     >
+                        Menu
+                    </a>
                     <a
                         href="our-story.html"
                         class="navbar__link navbar__link--story"
@@ -95,35 +102,42 @@
                 </button>
             </nav>
         </header>
+
         <main>
-            <section class="hero">
+            <section class="hero" aria-labelledby="hero-title">
                 <img
                     class="hero__image hero__image--light"
                     src="assets/images/bree-hero-img.webp"
-                    alt="Warm, rustic tavern pizzeria inspired by Bree with heavy timber beams, stone walls, a glowing wood-fired pizza oven in the center, and patrons of mixed heights—including hobbits and tall travelers—dining at wooden tables under lantern light."
+                    alt="Warm hobbit-run tavern pizzeria in Bree with timber beams, a glowing wood-fired oven, and travelers dining by lantern light."
                     fetchpriority="high"
                 />
                 <img
                     class="hero__image hero__image--dark"
                     src="assets/images/mordor-hero-img.webp"
-                    alt="A dramatic, fire-lit tavern inspired by Mordor, with volcanic stone, glowing embers, and a blazing oven."
+                    alt="Fire-lit half-orc pizzeria in Mordor with volcanic stone walls, glowing embers, and a blazing pizza oven."
                     loading="lazy"
                 />
                 <div class="hero__content">
-                    <h1>Lorem ipsum dolor sit.</h1>
-                    <p>Lorem ipsum, dolor sit amet consectetur adipisicing.</p>
-                    <a href="#menu" class="button button--primary">Menu</a>
+                    <h1 id="hero-title">One crust to feed them all.</h1>
+                    <p>
+                        Wood-fired pizzas, warm sides, and cold drinks—from
+                        Bree's hobbit hearth to Mordor's half-orc ovens.
+                    </p>
+                    <a href="#menu" class="button button--primary"
+                        >See the menu</a
+                    >
                 </div>
             </section>
 
-            <section id="menu" class="menu">
-                <h2>Menu</h2>
+            <section id="menu" class="menu" aria-labelledby="menu-title">
+                <h2 id="menu-title">Menu</h2>
                 <p>
-                    Lorem ipsum, dolor sit amet consectetur adipisicing elit.
-                    Molestias accusamus ullam magni.
+                    Baked to order at both branches, with house sides and tavern
+                    drinks at the counter. Sort by style or build your order
+                    below.
                 </p>
                 <fieldset id="menu-sort" class="menu__sort-controls">
-                    <legend>Order by</legend>
+                    <legend>Sort by</legend>
                     <div id="menu-type-sort-options" class="menu__sort-options">
                         <label
                             class="menu__sort-option"
@@ -136,7 +150,7 @@
                                 value="original"
                                 checked
                             />
-                            <span>Original order</span>
+                            <span>House order</span>
                         </label>
                     </div>
                 </fieldset>
@@ -145,7 +159,7 @@
                     <div class="menu__item">
                         <img
                             src="assets/images/pizzas/the-ringbearer.webp"
-                            alt="The Ringbearer pizza with chanterelle mushrooms and herb butter"
+                            alt="The Ringbearer pizza with chanterelle mushrooms, thyme, and melted gruyère"
                             class="item__image"
                         />
                         <div class="item__info">
@@ -166,6 +180,7 @@
                                 <button
                                     class="item__add-button button button--primary"
                                     type="button"
+                                    aria-label="Add The Ringbearer to cart"
                                 >
                                     Add
                                 </button>
@@ -178,11 +193,11 @@
                     <div class="menu__item">
                         <img
                             src="assets/images/pizzas/potatoes-and-shire-herbs.webp"
-                            alt="Po-Ta-Toes & Gravy pizza with roasted potatoes, rosemary, and smoked bacon"
+                            alt="Po-Ta-Toes &amp; Shire Herbs pizza with sliced potatoes, smoked bacon, rosemary, and aged cheddar"
                             class="item__image"
                         />
                         <div class="item__info">
-                            <h3>Po-Ta-Toes & Shire Herbs</h3>
+                            <h3>Po-Ta-Toes &amp; Shire Herbs</h3>
                             <p>
                                 Crispy thinly sliced potatoes, smoked streaky
                                 bacon, caramelized onions, rosemary, and aged
@@ -199,6 +214,7 @@
                                 <button
                                     class="item__add-button button button--primary"
                                     type="button"
+                                    aria-label="Add Po-Ta-Toes &amp; Shire Herbs to cart"
                                 >
                                     Add
                                 </button>
@@ -211,7 +227,7 @@
                     <div class="menu__item">
                         <img
                             src="assets/images/pizzas/second-breakfast.webp"
-                            alt="Second Breakfast pizza loaded with eggs, sausage, tomatoes, and mushrooms"
+                            alt="Second Breakfast pizza with pork sausage, bacon, roasted tomatoes, mushrooms, and a baked egg"
                             class="item__image"
                         />
                         <div class="item__info">
@@ -232,6 +248,7 @@
                                 <button
                                     class="item__add-button button button--primary"
                                     type="button"
+                                    aria-label="Add Second Breakfast to cart"
                                 >
                                     Add
                                 </button>
@@ -244,15 +261,15 @@
                     <div class="menu__item">
                         <img
                             src="assets/images/pizzas/the-grey-pilgrim.webp"
-                            alt="The Grey Pilgrim white pizza with four cheeses and cracked black pepper"
+                            alt="The Grey Pilgrim four-cheese pizza with cracked black pepper and hot honey"
                             class="item__image"
                         />
                         <div class="item__info">
                             <h3>The Grey Pilgrim</h3>
                             <p>
-                                A smoky four-cheese blend of mozzarella,
-                                gorgonzola, provolone, and parmesan, finished
-                                with cracked black pepper and hot honey.
+                                Smoky mozzarella, gorgonzola, provolone, and
+                                parmesan, finished with cracked black pepper and
+                                hot honey.
                             </p>
                             <div class="item__meta">
                                 <span
@@ -265,6 +282,7 @@
                                 <button
                                     class="item__add-button button button--primary"
                                     type="button"
+                                    aria-label="Add The Grey Pilgrim to cart"
                                 >
                                     Add
                                 </button>
@@ -277,7 +295,7 @@
                     <div class="menu__item">
                         <img
                             src="assets/images/pizzas/return-of-the-king.webp"
-                            alt="Strider's Flame pizza with marinated steak, wild herbs, and juniper berries"
+                            alt="Return of the King pizza with chargrilled flank steak, red onions, wild mushrooms, and arugula"
                             class="item__image"
                         />
                         <div class="item__info">
@@ -298,6 +316,7 @@
                                 <button
                                     class="item__add-button button button--primary"
                                     type="button"
+                                    aria-label="Add Return of the King to cart"
                                 >
                                     Add
                                 </button>
@@ -310,7 +329,7 @@
                     <div class="menu__item">
                         <img
                             src="assets/images/pizzas/woodland-realm.webp"
-                            alt="Lembas Leaf pizza with pesto, pine nuts, and grilled zucchini"
+                            alt="Woodland Realm pizza with basil pesto, grilled zucchini, pine nuts, and fresh burrata"
                             class="item__image"
                         />
                         <div class="item__info">
@@ -331,6 +350,7 @@
                                 <button
                                     class="item__add-button button button--primary"
                                     type="button"
+                                    aria-label="Add Woodland Realm to cart"
                                 >
                                     Add
                                 </button>
@@ -343,7 +363,7 @@
                     <div class="menu__item">
                         <img
                             src="assets/images/pizzas/salted-pork-of-moria.webp"
-                            alt="Salted Pork & Ale pizza with braised pork and caramelized onions"
+                            alt="Salted Pork of Moria pizza with braised pulled pork, pancetta, smoked gouda, and charred leeks"
                             class="item__image"
                         />
                         <div class="item__info">
@@ -364,6 +384,7 @@
                                 <button
                                     class="item__add-button button button--primary"
                                     type="button"
+                                    aria-label="Add Salted Pork of Moria to cart"
                                 >
                                     Add
                                 </button>
@@ -376,7 +397,7 @@
                     <div class="menu__item">
                         <img
                             src="assets/images/pizzas/white-tower-of-gondor.webp"
-                            alt="Horn of Gondor pizza with cured meats, sun-dried tomatoes, and olives"
+                            alt="White Tower of Gondor pizza with prosciutto, fennel salami, sun-dried tomatoes, and Kalamata olives"
                             class="item__image"
                         />
                         <div class="item__info">
@@ -397,6 +418,7 @@
                                 <button
                                     class="item__add-button button button--primary"
                                     type="button"
+                                    aria-label="Add White Tower of Gondor to cart"
                                 >
                                     Add
                                 </button>
@@ -409,7 +431,7 @@
                     <div class="menu__item">
                         <img
                             src="assets/images/pizzas/my-precious-catch.webp"
-                            alt="So Juicy Sweet seafood pizza with anchovies, prawns, and capers"
+                            alt="My Precious Catch pizza with coldwater prawns, anchovies, capers, and fresh dill"
                             class="item__image"
                         />
                         <div class="item__info">
@@ -430,6 +452,7 @@
                                 <button
                                     class="item__add-button button button--primary"
                                     type="button"
+                                    aria-label="Add My Precious Catch to cart"
                                 >
                                     Add
                                 </button>
@@ -442,11 +465,11 @@
                     <div class="menu__item">
                         <img
                             src="assets/images/pizzas/there-and-back-again.webp"
-                            alt="There and Back Again pizza with brie, figs, and walnuts"
+                            alt="There &amp; Back Again pizza with brie, black mission figs, roasted walnuts, and thyme"
                             class="item__image"
                         />
                         <div class="item__info">
-                            <h3>There & Back Again</h3>
+                            <h3>There &amp; Back Again</h3>
                             <p>
                                 Creamy French brie, sweet black mission figs,
                                 roasted walnuts, and fresh thyme on a crisp
@@ -463,6 +486,7 @@
                                 <button
                                     class="item__add-button button button--primary"
                                     type="button"
+                                    aria-label="Add There &amp; Back Again to cart"
                                 >
                                     Add
                                 </button>
@@ -475,7 +499,7 @@
                     <div class="menu__item">
                         <img
                             src="assets/images/pizzas/the-evenstar.webp"
-                            alt="Evenstar pizza with pear, gorgonzola, and arugula"
+                            alt="The Evenstar pizza with sliced pear, gorgonzola, arugula, and white balsamic glaze"
                             class="item__image"
                         />
                         <div class="item__info">
@@ -496,6 +520,7 @@
                                 <button
                                     class="item__add-button button button--primary"
                                     type="button"
+                                    aria-label="Add The Evenstar to cart"
                                 >
                                     Add
                                 </button>
@@ -508,7 +533,7 @@
                     <div class="menu__item">
                         <img
                             src="assets/images/pizzas/rivendell-sanctuary.webp"
-                            alt="Last Homely House seafood pizza with smoked salmon and fennel"
+                            alt="Rivendell Sanctuary pizza with smoked salmon, shaved fennel, crème fraîche, and pickled red onions"
                             class="item__image"
                         />
                         <div class="item__info">
@@ -529,6 +554,7 @@
                                 <button
                                     class="item__add-button button button--primary"
                                     type="button"
+                                    aria-label="Add Rivendell Sanctuary to cart"
                                 >
                                     Add
                                 </button>
@@ -541,7 +567,7 @@
                     <div class="menu__item">
                         <img
                             src="assets/images/pizzas/light-of-earendil.webp"
-                            alt="Lady of Lórien white pizza with scallops, garlic, and parsley"
+                            alt="Light of Eärendil pizza with seared scallops, artichoke hearts, garlic cream, and gremolata"
                             class="item__image"
                         />
                         <div class="item__info">
@@ -562,6 +588,7 @@
                                 <button
                                     class="item__add-button button button--primary"
                                     type="button"
+                                    aria-label="Add Light of Eärendil to cart"
                                 >
                                     Add
                                 </button>
@@ -574,7 +601,7 @@
                     <div class="menu__item">
                         <img
                             src="assets/images/pizzas/spears-of-the-riddermark.webp"
-                            alt="Riddermark Roast pizza with herb-crusted lamb and mint yogurt"
+                            alt="Spears of the Riddermark pizza with spiced lamb, charred red peppers, and garlic-mint drizzle"
                             class="item__image"
                         />
                         <div class="item__info">
@@ -595,6 +622,7 @@
                                 <button
                                     class="item__add-button button button--primary"
                                     type="button"
+                                    aria-label="Add Spears of the Riddermark to cart"
                                 >
                                     Add
                                 </button>
@@ -607,7 +635,7 @@
                     <div class="menu__item">
                         <img
                             src="assets/images/pizzas/no-man-can-eat-it.webp"
-                            alt="Shieldmaiden's Fury pizza with spicy chorizo and roasted peppers"
+                            alt="No Man Can Eat It pizza with spicy chorizo, piquillo peppers, manchego, and paprika oil"
                             class="item__image"
                         />
                         <div class="item__info">
@@ -628,6 +656,7 @@
                                 <button
                                     class="item__add-button button button--primary"
                                     type="button"
+                                    aria-label="Add No Man Can Eat It to cart"
                                 >
                                     Add
                                 </button>
@@ -640,7 +669,7 @@
                     <div class="menu__item">
                         <img
                             src="assets/images/pizzas/captain-of-ithilien.webp"
-                            alt="Ithilien Ranger pizza with roasted beetroot, goat cheese, and hazelnuts"
+                            alt="Captain of Ithilien pizza with roasted golden beetroot, goat cheese, hazelnuts, and wild honey"
                             class="item__image"
                         />
                         <div class="item__info">
@@ -661,6 +690,7 @@
                                 <button
                                     class="item__add-button button button--primary"
                                     type="button"
+                                    aria-label="Add Captain of Ithilien to cart"
                                 >
                                     Add
                                 </button>
@@ -673,7 +703,7 @@
                     <div class="menu__item">
                         <img
                             src="assets/images/pizzas/fangorn-forest.webp"
-                            alt="Entmoot Greens pizza loaded with broccolini, kale, spinach, and pesto"
+                            alt="Fangorn Forest pizza with charred broccolini, kale, spinach, green olives, and pistachio pesto"
                             class="item__image"
                         />
                         <div class="item__info">
@@ -694,6 +724,7 @@
                                 <button
                                     class="item__add-button button button--primary"
                                     type="button"
+                                    aria-label="Add Fangorn Forest to cart"
                                 >
                                     Add
                                 </button>
@@ -706,7 +737,7 @@
                     <div class="menu__item">
                         <img
                             src="assets/images/pizzas/fires-of-isengard.webp"
-                            alt="Orthanc Fire pizza with spicy 'nduja, black olives, and chili"
+                            alt="Fires of Isengard pizza with spicy 'nduja, blackened olives, smoked scamorza, and chili flakes"
                             class="item__image"
                         />
                         <div class="item__info">
@@ -727,6 +758,7 @@
                                 <button
                                     class="item__add-button button button--primary"
                                     type="button"
+                                    aria-label="Add Fires of Isengard to cart"
                                 >
                                     Add
                                 </button>
@@ -739,7 +771,7 @@
                     <div class="menu__item">
                         <img
                             src="assets/images/pizzas/the-dark-lord.webp"
-                            alt="Eye of Barad-dûr extra hot pizza with habanero, pepperoni, and chili oil"
+                            alt="The Dark Lord extra hot pizza with double pepperoni, habanero, jalapeños, and chili oil"
                             class="item__image"
                         />
                         <div class="item__info">
@@ -760,6 +792,7 @@
                                 <button
                                     class="item__add-button button button--primary"
                                     type="button"
+                                    aria-label="Add The Dark Lord to cart"
                                 >
                                     Add
                                 </button>
@@ -771,12 +804,13 @@
             </section>
 
             <section id="order" class="order" aria-labelledby="order-title">
-                <h2 id="order-title">Your order</h2>
+                <h2 id="order-title">Order &amp; table booking</h2>
                 <div class="order__layout">
                     <div class="order__cart" aria-labelledby="cart-title">
                         <h3 id="cart-title">Your cart</h3>
                         <p id="cart-empty" class="order__empty">
-                            Your cart is empty. Add something delicious from the menu.
+                            Your cart is empty. Add a pizza from the menu above
+                            to get started.
                         </p>
                         <ul id="cart-items" class="order__items" aria-live="polite"></ul>
                         <div class="order__total">
@@ -787,10 +821,10 @@
 
                     <form id="order-form" class="order__form">
                         <fieldset class="order__methods">
-                            <legend>How would you like to order?</legend>
+                            <legend>Pickup or dine-in?</legend>
                             <label class="order__method">
                                 <input type="radio" name="orderMethod" value="pickup" checked />
-                                <span>Order pickup</span>
+                                <span>Takeaway pickup</span>
                             </label>
                             <label class="order__method">
                                 <input type="radio" name="orderMethod" value="table" />
@@ -805,6 +839,7 @@
                                 name="name"
                                 type="text"
                                 autocomplete="name"
+                                placeholder="Barliman Butterbur"
                                 required
                             />
                         </label>
@@ -815,6 +850,7 @@
                                 name="phone"
                                 type="tel"
                                 autocomplete="tel"
+                                placeholder="+44 1234 567 890"
                                 required
                             />
                         </label>
@@ -860,7 +896,5 @@
             <a href="our-story.html#faq">FAQ</a>
             <a href="our-story.html#contact">Contact</a>
         </footer>
-
-
     </body>
 </html>
