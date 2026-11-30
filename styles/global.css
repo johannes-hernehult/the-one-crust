@@ -12,6 +12,7 @@ h4 {
     margin-bottom: 0.2em;
     font-family: var(--font-title);
     letter-spacing: 2px;
+    color: var(--primary-dark);
 }
 
 h1 {
