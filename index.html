@@ -13,21 +13,50 @@
     </head>
     <body>
         <header>
-            <nav class="navbar">
+            <nav class="navbar" aria-label="Main navigation">
                 <div class="navbar__theme-toggle">Toogle</div>
-                <a href="#menu">Menu</a>
-                <a href="our-story.html">Our story</a>
-
-                <a href="/" class="navbar_logo" aria-label="The One Crust Home">
+                <div class="navbar__menu" id="navbar-menu">
+                    <a href="#menu" class="navbar__link navbar__link--menu">Menu</a>
+                    <a
+                        href="our-story.html"
+                        class="navbar__link navbar__link--story"
+                    >
+                        Our story
+                    </a>
+                    <a href="our-story.html#faq" class="navbar__link navbar__link--faq">
+                        FAQ
+                    </a>
+                    <a
+                        href="our-story.html#contact"
+                        class="navbar__link navbar__link--contact"
+                    >
+                        Contact
+                    </a>
+                    <a href="#order" class="navbar__cart">Cart (0)</a>
+                </div>
+                <a
+                    href="/"
+                    class="navbar__logo"
+                    aria-label="The One Crust Home"
+                >
                     <img
                         src="assets/logo.svg"
                         alt="The One Crust"
                         class="logo-img"
                     />
                 </a>
-                <a href="our-story.html#faq">FAQ</a>
-                <a href="our-story.html#contact">Contact</a>
-                <a href="#order" class="navbar__cart">Cart (0)</a>
+                <button
+                    class="navbar__toggle"
+                    type="button"
+                    aria-label="Open navigation menu"
+                    aria-controls="navbar-menu"
+                    aria-expanded="false"
+                    hidden
+                >
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                </button>
             </nav>
         </header>
         <main>
@@ -67,6 +96,42 @@
         <script>
             document.getElementById("copyright-year").textContent =
                 new Date().getFullYear();
+
+            const navbar = document.querySelector(".navbar");
+            const menuToggle = navbar.querySelector(".navbar__toggle");
+            const navbarMenu = navbar.querySelector(".navbar__menu");
+
+            function setNavigationOpen(isOpen) {
+                navbarMenu.classList.toggle("is-open", isOpen);
+                menuToggle.setAttribute("aria-expanded", String(isOpen));
+                menuToggle.setAttribute(
+                    "aria-label",
+                    isOpen ? "Close navigation menu" : "Open navigation menu",
+                );
+            }
+
+            navbar.classList.add("navbar--enhanced");
+            menuToggle.hidden = false;
+
+            menuToggle.addEventListener("click", () => {
+                setNavigationOpen(
+                    menuToggle.getAttribute("aria-expanded") !== "true",
+                );
+            });
+
+            navbarMenu.querySelectorAll("a").forEach((link) => {
+                link.addEventListener("click", () => setNavigationOpen(false));
+            });
+
+            document.addEventListener("keydown", (event) => {
+                if (
+                    event.key === "Escape" &&
+                    menuToggle.getAttribute("aria-expanded") === "true"
+                ) {
+                    setNavigationOpen(false);
+                    menuToggle.focus();
+                }
+            });
         </script>
     </body>
 </html>
