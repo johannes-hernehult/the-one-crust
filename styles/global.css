@@ -1,4 +1,5 @@
 html {
+    scroll-behavior: smooth;
     font-family: var(--font-body);
     font-size: var(--text-md);
     letter-spacing: 1px;
@@ -150,6 +151,12 @@ button {
 .button--primary:active {
     background-color: var(--secondary-dark);
     color: var(--text-main-light);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
 }
 
 @media (max-width: 40rem) {
