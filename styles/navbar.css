@@ -1,5 +1,6 @@
 /* === Layout / Containers === */
 .navbar {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -12,8 +13,11 @@
 
 /* === Component Blocks === */
 .navbar__theme-toggle {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 0;
+    transform: translateY(-50%);
     order: 1;
-    margin-inline-end: auto;
     padding-block: var(--padding-sm);
     padding-inline: var(--padding-md);
     border: var(--scale-1) solid var(--surface-3);
@@ -50,8 +54,11 @@
 }
 
 .navbar__cart {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: 0;
+    transform: translateY(-50%);
     order: 7;
-    margin-inline-start: auto;
 }
 
 .navbar__toggle {
@@ -79,11 +86,12 @@
     }
 
     .navbar__theme-toggle {
+        position: static;
         grid-column: 1;
         grid-row: 1;
         justify-self: start;
+        transform: none;
         order: initial;
-        margin-inline-end: 0;
     }
 
     .navbar__logo {
@@ -164,7 +172,8 @@
     }
 
     .navbar__cart {
-        margin-inline-start: 0;
+        position: static;
+        transform: none;
     }
 }
 
