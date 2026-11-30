@@ -1,9 +1,4 @@
-header {
-    padding-block: var(--padding-md);
-    padding-inline: var(--padding-lg);
-    box-shadow: 0 0 var(--scale-4) 0 var(--box-shadow);
-    background-color: var(--surface-1);
-}
+
 
 .navbar {
     display: flex;

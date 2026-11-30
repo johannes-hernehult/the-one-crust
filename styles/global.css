@@ -5,6 +5,38 @@ html {
     background-color: var(--surface-2);
 }
 
+body {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--gap-lg) * 2);
+}
+
+header {
+    padding-block: var(--padding-md);
+    padding-inline: var(--padding-lg);
+    box-shadow: 0 0 var(--scale-4) 0 var(--box-shadow);
+    background-color: var(--surface-1);
+}
+
+main {
+}
+
+footer {
+    padding-block: var(--padding-md);
+    padding-inline: var(--padding-lg);
+    box-shadow: 0 0 var(--scale-4) 0 var(--box-shadow);
+    background-color: var(--surface-1);
+    margin-top: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--gap-md);
+}
+
+footer p {
+    margin-inline: auto;
+}
+
 h1,
 h2,
 h3,
