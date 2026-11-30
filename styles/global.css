@@ -51,15 +51,19 @@ h4 {
 }
 
 h1 {
-    font-size: var(--title-lg);
+    font-size: clamp(var(--title-md), 6vw, var(--title-lg));
 }
 
 h2 {
-    font-size: var(--title-md);
+    font-size: clamp(var(--title-sm), 4vw, var(--title-md));
 }
 
 h3 {
-    font-size: var(--title-sm);
+    font-size: clamp(var(--text-md), 3vw, var(--title-sm));
+}
+
+h4 {
+    font-size: clamp(var(--text-sm), 1.8vw, var(--text-md));
 }
 
 p,
@@ -106,4 +110,26 @@ textarea {
 
 textarea::placeholder {
     letter-spacing: inherit;
+}
+
+@media (max-width: 40rem) {
+    header,
+    footer {
+        padding-inline: var(--padding-md);
+    }
+
+    main {
+        gap: calc(var(--gap-lg) * 2);
+    }
+
+    footer {
+        flex-direction: column;
+        gap: var(--gap-sm);
+    }
+
+    footer p {
+        order: 1;
+        margin-inline: 0;
+        text-align: center;
+    }
 }
