@@ -10,24 +10,32 @@
         <link rel="stylesheet" href="styles/global.css" />
     </head>
     <body>
-        <h1>The One Crust</h1>
-        <h2>jdsaikjdkas</h2>
-        <h3>Gollum</h3>
-        <p>
-            Lorem ipsum dolor sit, amet consectetur adipisicing elit. Eos
-            explicabo id eum, iusto totam, in minus maiores nihil placeat minima
-            beatae! Fugiat consectetur id sapiente nisi ex repellat hic, aliquid
-            quis ducimus fugit possimus obcaecati quo modi impedit, ut et
-            cupiditate iure officia, error reiciendis ipsam velit dolore?
-            Praesentium, a?
-        </p>
+        <section class="hero">
+            <h1>Lorem ipsum dolor sit.</h1>
+            <p>Lorem ipsum, dolor sit amet consectetur adipisicing.</p>
+            <a href="#menu">Menu</a>
+        </section>
 
-        <button>Buttons</button>
-        <input type="submit" value="Submti" />
-        <label for="">Hello label</label>
-        <input type="text" name="" id="" value="HEllo input">
-        <textarea name="" id="">Hello</textarea>
-        <a href="#">Link to something..</a>
-        <span>HGeloo</span>
+        <section id="menu" class="menu">
+            <h2>Menu</h2>
+            [MENU GRID]
+        </section>
+
+        <section id="order" class="order">
+            <h2>Your order</h2>
+            [ORDER FORM AND CART CONTENT]
+        </section>
+
+        <footer>
+            <a href="#menu">Menu</a>
+            <a href="our-story.html">Our story</a>
+            <p>&copy; <span id="copyright-year">2026</span> The One Crust. All rights reserved.</p>
+            <a href="our-story.html#faq">FAQ</a>
+            <a href="our-story.html#contact">Contact</a>
+        </footer>
+
+        <script>
+            document.getElementById("copyright-year").textContent = new Date().getFullYear();
+        </script>
     </body>
 </html>
