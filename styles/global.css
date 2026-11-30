@@ -24,6 +24,16 @@ main {
     gap: calc(var(--gap-lg) * 3);
 }
 
+main > section {
+    padding-inline: var(--padding-lg);
+    padding-block: var(--padding-md);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--scale-4);
+}
+
 footer {
     padding-block: var(--padding-md);
     padding-inline: var(--padding-lg);
@@ -48,6 +58,7 @@ h4 {
     font-family: var(--font-title);
     letter-spacing: 2px;
     color: var(--primary-dark);
+    text-align: center;
 }
 
 h1 {
