@@ -36,9 +36,9 @@
     --primary: #3d5a3c;
     --primary-dark: #263b25;
 
-    --surface-1: #faf6ee;
-    --surface-2: #f0e8d8;
-    --surface-3: #e2d5be;
+    --surface-1: #fcf4e6;
+    --surface-2: #f4e4ca;
+    --surface-3: #e6cfa8;
 
     --secondary-light: #e8ae5b;
     --secondary: #c87d28;
@@ -66,8 +66,8 @@
 
     --padding-xs: var(--scale-1);
     --padding-sm: var(--scale-2);
-    --padding-md: var(--scale-4);
-    --padding-lg: var(--scale-5);
+    --padding-md: var(--scale-3);
+    --padding-lg: var(--scale-4);
 
     --gap-sm: var(--scale-3);
     --gap-md: var(--scale-5);
