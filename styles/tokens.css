@@ -76,6 +76,10 @@
     --gap-sm: var(--scale-3);
     --gap-md: var(--scale-5);
     --gap-lg: var(--scale-6);
+
+    --radius-sm: var(--scale-1);
+    --radius-md: var(--scale-2);
+    --radius-lg: var(--scale-3);
 }
 
 [data-theme="dark"] {
