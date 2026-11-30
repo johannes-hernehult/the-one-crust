@@ -44,7 +44,7 @@
     --secondary: #c87d28;
     --secondary-dark: #965814;
 
-    --box-shadow: #96581480;
+    --box-shadow: #96581460;
 
     --text-main: #231f1a;
     --text-muted: #5c5346;
@@ -89,6 +89,8 @@
     --secondary-light: #f5b841;
     --secondary: #d48c1c;
     --secondary-dark: #965e08;
+
+    --box-shadow: #965e0860;
 
     --text-main: #f5efe6;
     --text-muted: #a89f94;
