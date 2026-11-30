@@ -23,9 +23,11 @@
         <link rel="stylesheet" href="styles/navbar.css" />
         <link rel="stylesheet" href="styles/hero.css" />
         <link rel="stylesheet" href="styles/menu.css" />
+        <link rel="stylesheet" href="styles/order.css" />
 
         <script src="js/main.js" defer></script>
         <script src="js/menu.js" defer></script>
+        <script src="js/order.js" defer></script>
     </head>
     <body>
         <header>
@@ -60,7 +62,13 @@
                     >
                         Contact
                     </a>
-                    <a href="#order" class="navbar__cart">Cart (0)</a>
+                    <a
+                        href="#order"
+                        class="navbar__cart"
+                        aria-label="Cart, 0 items"
+                    >
+                        Cart (<span class="navbar__cart-count" data-cart-count aria-live="polite">0</span>)
+                    </a>
                 </div>
                 <a
                     href="index.html"
@@ -762,9 +770,86 @@
                 </div>
             </section>
 
-            <section id="order" class="order">
-                <h2>Your order</h2>
-                [ORDER FORM AND CART CONTENT]
+            <section id="order" class="order" aria-labelledby="order-title">
+                <h2 id="order-title">Your order</h2>
+                <div class="order__layout">
+                    <div class="order__cart" aria-labelledby="cart-title">
+                        <h3 id="cart-title">Your cart</h3>
+                        <p id="cart-empty" class="order__empty">
+                            Your cart is empty. Add something delicious from the menu.
+                        </p>
+                        <ul id="cart-items" class="order__items" aria-live="polite"></ul>
+                        <div class="order__total">
+                            <span>Total</span>
+                            <strong id="cart-total">0kr</strong>
+                        </div>
+                    </div>
+
+                    <form id="order-form" class="order__form">
+                        <fieldset class="order__methods">
+                            <legend>How would you like to order?</legend>
+                            <label class="order__method">
+                                <input type="radio" name="orderMethod" value="pickup" checked />
+                                <span>Order pickup</span>
+                            </label>
+                            <label class="order__method">
+                                <input type="radio" name="orderMethod" value="table" />
+                                <span>Book a table</span>
+                            </label>
+                        </fieldset>
+
+                        <label class="order__field" for="customer-name">
+                            Your name
+                            <input
+                                id="customer-name"
+                                name="name"
+                                type="text"
+                                autocomplete="name"
+                                required
+                            />
+                        </label>
+                        <label class="order__field" for="customer-phone">
+                            Phone number
+                            <input
+                                id="customer-phone"
+                                name="phone"
+                                type="tel"
+                                autocomplete="tel"
+                                required
+                            />
+                        </label>
+
+                        <div id="pickup-fields" class="order__method-fields">
+                            <label class="order__field" for="pickup-time">
+                                Pickup date and time
+                                <input id="pickup-time" name="pickupTime" type="datetime-local" required />
+                            </label>
+                        </div>
+                        <div id="table-fields" class="order__method-fields" hidden>
+                            <label class="order__field" for="table-time">
+                                Reservation date and time
+                                <input id="table-time" name="tableTime" type="datetime-local" disabled />
+                            </label>
+                            <label class="order__field" for="party-size">
+                                Number of guests
+                                <input
+                                    id="party-size"
+                                    name="partySize"
+                                    type="number"
+                                    min="1"
+                                    max="12"
+                                    value="2"
+                                    disabled
+                                />
+                            </label>
+                        </div>
+
+                        <button id="order-submit" class="button button--primary" type="submit" disabled>
+                            Review request
+                        </button>
+                        <p id="order-status" class="order__status" role="status" aria-live="polite"></p>
+                    </form>
+                </div>
             </section>
         </main>
 
@@ -776,6 +861,6 @@
             <a href="our-story.html#contact">Contact</a>
         </footer>
 
-        <script src="js/index.js"></script>
+
     </body>
 </html>

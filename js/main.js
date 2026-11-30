@@ -1,3 +1,41 @@
+function initCartCount() {
+    const cartCount = document.querySelector("[data-cart-count]");
+    if (!cartCount) return;
+
+    const storageKey = "the-one-crust-cart";
+
+    function getCartCount() {
+        try {
+            const cart = JSON.parse(localStorage.getItem(storageKey) ?? "[]");
+            return Array.isArray(cart)
+                ? cart.reduce(
+                      (total, item) =>
+                          total + Math.max(0, Number(item?.quantity) || 0),
+                      0,
+                  )
+                : 0;
+        } catch {
+            return 0;
+        }
+    }
+
+    function updateCartCount(count = getCartCount()) {
+        cartCount.textContent = String(count);
+        cartCount.closest("a")?.setAttribute(
+            "aria-label",
+            `Cart, ${count} ${count === 1 ? "item" : "items"}`,
+        );
+    }
+
+    updateCartCount();
+    document.addEventListener("cartchange", (event) => {
+        updateCartCount(event.detail?.count);
+    });
+    window.addEventListener("storage", (event) => {
+        if (event.key === storageKey) updateCartCount();
+    });
+}
+
 function initCopyright() {
     const yearEl = document.getElementById("copyright-year");
     if (yearEl) {
@@ -81,5 +119,6 @@ function initNavigation() {
 }
 
 initCopyright();
+initCartCount();
 initTheme();
 initNavigation();
