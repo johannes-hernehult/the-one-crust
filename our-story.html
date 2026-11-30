@@ -1,6 +1,18 @@
 <!doctype html>
 <html lang="en">
     <head>
+        <script>
+            (function () {
+                var saved = null;
+                try {
+                    saved = localStorage.getItem("the-one-crust-theme");
+                } catch (e) {}
+                var dark = saved
+                    ? saved === "dark"
+                    : window.matchMedia("(prefers-color-scheme: dark)").matches;
+                if (dark) document.documentElement.dataset.theme = "dark";
+            })();
+        </script>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta
@@ -14,11 +26,20 @@
         <link rel="stylesheet" href="styles/global.css" />
         <link rel="stylesheet" href="styles/navbar.css" />
         <link rel="stylesheet" href="styles/story.css" />
+
+        <script src="js/main.js" defer></script>
     </head>
     <body class="story-page">
         <header>
             <nav class="navbar" aria-label="Main navigation">
-                <div class="navbar__theme-toggle">Toggle</div>
+                <button
+                    class="navbar__theme-toggle"
+                    type="button"
+                    aria-label="Toggle dark mode"
+                    aria-pressed="false"
+                >
+                    Dark mode
+                </button>
                 <div class="navbar__menu" id="navbar-menu">
                     <a href="index.html#menu" class="navbar__link navbar__link--menu">
                         Menu
@@ -239,45 +260,6 @@
             <a href="#contact">Contact</a>
         </footer>
 
-        <script>
-            document.getElementById("copyright-year").textContent =
-                new Date().getFullYear();
-
-            const navbar = document.querySelector(".navbar");
-            const menuToggle = navbar.querySelector(".navbar__toggle");
-            const navbarMenu = navbar.querySelector(".navbar__menu");
-
-            function setNavigationOpen(isOpen) {
-                navbarMenu.classList.toggle("is-open", isOpen);
-                menuToggle.setAttribute("aria-expanded", String(isOpen));
-                menuToggle.setAttribute(
-                    "aria-label",
-                    isOpen ? "Close navigation menu" : "Open navigation menu",
-                );
-            }
-
-            navbar.classList.add("navbar--enhanced");
-            menuToggle.hidden = false;
-
-            menuToggle.addEventListener("click", () => {
-                setNavigationOpen(
-                    menuToggle.getAttribute("aria-expanded") !== "true",
-                );
-            });
-
-            navbarMenu.querySelectorAll("a").forEach((link) => {
-                link.addEventListener("click", () => setNavigationOpen(false));
-            });
-
-            document.addEventListener("keydown", (event) => {
-                if (
-                    event.key === "Escape" &&
-                    menuToggle.getAttribute("aria-expanded") === "true"
-                ) {
-                    setNavigationOpen(false);
-                    menuToggle.focus();
-                }
-            });
-        </script>
+        <script src="js/our-story.js"></script>
     </body>
 </html>
