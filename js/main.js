@@ -18,6 +18,7 @@ function initTheme() {
         } else {
             delete root.dataset.theme;
         }
+        themeToggle.textContent = isDark ? "Dark mode" : "Light mode";
         themeToggle.setAttribute("aria-pressed", String(isDark));
     }
 
