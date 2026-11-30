@@ -8,9 +8,29 @@
         <link rel="stylesheet" href="styles/reset.css" />
         <link rel="stylesheet" href="styles/tokens.css" />
         <link rel="stylesheet" href="styles/global.css" />
+        <link rel="stylesheet" href="styles/navbar.css" />
     </head>
     <body>
+        <header>
+            <nav class="navbar">
+                <div class="navbar__theme-toggle">Toogle</div>
+                <a href="#menu">Menu</a>
+                <a href="our-story.html">Our story</a>
+
+                <a href="/" class="navbar_logo" aria-label="The One Crust Home">
+                    <img
+                        src="assets/logo.svg"
+                        alt="The One Crust"
+                        class="logo-img"
+                    />
+                </a>
+                <a href="our-story.html#faq">FAQ</a>
+                <a href="our-story.html#contact">Contact</a>
+                <a href="#order" class="navbar__cart">Cart (0)</a>
+            </nav>
+        </header>
         <section class="hero">
+            <img src="" alt="" />
             <h1>Lorem ipsum dolor sit.</h1>
             <p>Lorem ipsum, dolor sit amet consectetur adipisicing.</p>
             <a href="#menu">Menu</a>
@@ -29,13 +49,17 @@
         <footer>
             <a href="#menu">Menu</a>
             <a href="our-story.html">Our story</a>
-            <p>&copy; <span id="copyright-year">2026</span> The One Crust. All rights reserved.</p>
+            <p>
+                &copy; <span id="copyright-year">2026</span> The One Crust. All
+                rights reserved.
+            </p>
             <a href="our-story.html#faq">FAQ</a>
             <a href="our-story.html#contact">Contact</a>
         </footer>
 
         <script>
-            document.getElementById("copyright-year").textContent = new Date().getFullYear();
+            document.getElementById("copyright-year").textContent =
+                new Date().getFullYear();
         </script>
     </body>
 </html>

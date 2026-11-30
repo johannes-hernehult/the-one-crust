@@ -1,0 +1,27 @@
+header {
+    padding-block: var(--padding-md);
+    padding-inline: var(--padding-lg);
+    box-shadow: 0 0 var(--scale-4) 0 var(--box-shadow);
+    background-color: var(--surface-1);
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--gap-md);
+}
+
+.navbar__theme-toggle {
+    margin-right: auto;
+}
+
+.navbar__cart {
+    margin-left: auto;
+}
+
+.logo-img {
+    height: calc(var(--scale-8) * 1.5);
+    width: auto;
+    display: block;
+}
