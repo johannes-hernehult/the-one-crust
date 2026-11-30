@@ -51,6 +51,24 @@
     --text-main-light: #f5efe6;
     --text-muted-dark: #a89f94;
 
+    /* Spice level badges */
+    --spice-mild-bg: #dce9d6;
+    --spice-mild-text: #29482a;
+    --spice-medium-bg: #f2e2bb;
+    --spice-medium-text: #6f4d12;
+    --spice-hot-bg: #f4d7bd;
+    --spice-hot-text: #7b361b;
+    --spice-extra-hot-bg: #efd0cf;
+    --spice-extra-hot-text: #7d1f21;
+
+    /* Menu item type badges */
+    --type-vegetarian-bg: #dce9d6;
+    --type-vegetarian-text: #29482a;
+    --type-meat-bg: #efd0cf;
+    --type-meat-text: #7d1f21;
+    --type-fish-bg: #d7e8ef;
+    --type-fish-text: #234b5d;
+
     --scale-1: 0.125rem;
     --scale-2: 0.25rem;
     --scale-3: 0.5rem;
@@ -100,4 +118,20 @@
 
     --text-main: #f5efe6;
     --text-muted: #a89f94;
+
+    --spice-mild-bg: #29422d;
+    --spice-mild-text: #c7e3bf;
+    --spice-medium-bg: #514019;
+    --spice-medium-text: #f4d68c;
+    --spice-hot-bg: #5a351e;
+    --spice-hot-text: #f3ba8c;
+    --spice-extra-hot-bg: #5b2524;
+    --spice-extra-hot-text: #f5b0aa;
+
+    --type-vegetarian-bg: #29422d;
+    --type-vegetarian-text: #c7e3bf;
+    --type-meat-bg: #5b2524;
+    --type-meat-text: #f5b0aa;
+    --type-fish-bg: #203a46;
+    --type-fish-text: #b8dce9;
 }
