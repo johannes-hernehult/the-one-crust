@@ -41,7 +41,7 @@
                     <a href="#order" class="navbar__cart">Cart (0)</a>
                 </div>
                 <a
-                    href="/"
+                    href="index.html"
                     class="navbar__logo"
                     aria-label="The One Crust Home"
                 >
@@ -84,7 +84,16 @@
                     Lorem ipsum, dolor sit amet consectetur adipisicing elit.
                     Molestias accusamus ullam magni.
                 </p>
-                <form action="">[FILTERS]</form>
+                <div class="menu__sort-controls">
+                    <label for="menu-sort">Order by</label>
+                    <select id="menu-sort" name="sort">
+                        <option value="">Original order</option>
+                        <optgroup
+                            label="Type"
+                            id="menu-type-sort-options"
+                        ></optgroup>
+                    </select>
+                </div>
                 <div class="menu__grid">
                     <!-- Frodo Baggins -->
                     <div class="menu__item">
@@ -732,6 +741,61 @@
         <script>
             document.getElementById("copyright-year").textContent =
                 new Date().getFullYear();
+
+            const menuGrid = document.querySelector(".menu__grid");
+            const menuSort = document.getElementById("menu-sort");
+            const typeSortOptions = document.getElementById(
+                "menu-type-sort-options",
+            );
+            const pizzas = Array.from(
+                menuGrid.querySelectorAll(".menu__item"),
+                (element, originalIndex) => ({
+                    element,
+                    originalIndex,
+                    type: element
+                        .querySelector(".item__type")
+                        .textContent.trim(),
+                }),
+            );
+
+            function orderPizzas() {
+                const selectedOption = menuSort.selectedOptions[0];
+                const sortBy = selectedOption.dataset.sortBy;
+                const selectedValue = selectedOption.dataset.sortValue;
+                const orderedPizzas = [...pizzas].sort((a, b) => {
+                    if (!sortBy) {
+                        return a.originalIndex - b.originalIndex;
+                    }
+
+                    return (
+                        Number(b[sortBy] === selectedValue) -
+                            Number(a[sortBy] === selectedValue) ||
+                        a.originalIndex - b.originalIndex
+                    );
+                });
+
+                menuGrid.replaceChildren(
+                    ...orderedPizzas.map((pizza) => pizza.element),
+                );
+            }
+
+            function addSortOptions(container, sortBy, values) {
+                values.forEach((value, index) => {
+                    const option = document.createElement("option");
+                    option.value = `${sortBy}-${index}`;
+                    option.dataset.sortBy = sortBy;
+                    option.dataset.sortValue = value;
+                    option.textContent = value;
+                    container.append(option);
+                });
+            }
+
+            addSortOptions(
+                typeSortOptions,
+                "type",
+                [...new Set(pizzas.map((pizza) => pizza.type))],
+            );
+            menuSort.addEventListener("change", orderPizzas);
 
             const navbar = document.querySelector(".navbar");
             const menuToggle = navbar.querySelector(".navbar__toggle");
