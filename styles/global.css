@@ -4,6 +4,7 @@ html {
     font-size: var(--text-md);
     letter-spacing: 1px;
     background-color: var(--surface-2);
+    color: var(--text-main);
 }
 
 body {
