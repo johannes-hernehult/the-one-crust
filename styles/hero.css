@@ -45,3 +45,15 @@
 .hero__content .button {
     margin-top: var(--gap-lg);
 }
+
+.hero__image--dark {
+    display: none;
+}
+
+[data-theme="dark"] .hero__image--light {
+    display: none;
+}
+
+[data-theme="dark"] .hero__image--dark {
+    display: block;
+}

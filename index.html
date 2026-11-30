@@ -1,6 +1,18 @@
 <!doctype html>
 <html lang="en">
     <head>
+        <script>
+            (function () {
+                var saved = null;
+                try {
+                    saved = localStorage.getItem("the-one-crust-theme");
+                } catch (e) {}
+                var dark = saved
+                    ? saved === "dark"
+                    : window.matchMedia("(prefers-color-scheme: dark)").matches;
+                if (dark) document.documentElement.dataset.theme = "dark";
+            })();
+        </script>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>The One Crust</title>
@@ -11,11 +23,21 @@
         <link rel="stylesheet" href="styles/navbar.css" />
         <link rel="stylesheet" href="styles/hero.css" />
         <link rel="stylesheet" href="styles/menu.css" />
+
+        <script src="js/main.js" defer></script>
+        <script src="js/menu.js" defer></script>
     </head>
     <body>
         <header>
             <nav class="navbar" aria-label="Main navigation">
-                <div class="navbar__theme-toggle">Toogle</div>
+                <button
+                    class="navbar__theme-toggle"
+                    type="button"
+                    aria-label="Toggle dark mode"
+                    aria-pressed="false"
+                >
+                    Dark mode
+                </button>
                 <div class="navbar__menu" id="navbar-menu">
                     <a href="#menu" class="navbar__link navbar__link--menu"
                         >Menu</a
@@ -68,8 +90,16 @@
         <main>
             <section class="hero">
                 <img
+                    class="hero__image hero__image--light"
                     src="assets/images/bree-hero-img.webp"
                     alt="Warm, rustic tavern pizzeria inspired by Bree with heavy timber beams, stone walls, a glowing wood-fired pizza oven in the center, and patrons of mixed heights—including hobbits and tall travelers—dining at wooden tables under lantern light."
+                    fetchpriority="high"
+                />
+                <img
+                    class="hero__image hero__image--dark"
+                    src="assets/images/mordor-hero-img.webp"
+                    alt="A dramatic, fire-lit tavern inspired by Mordor, with volcanic stone, glowing embers, and a blazing oven."
+                    loading="lazy"
                 />
                 <div class="hero__content">
                     <h1>Lorem ipsum dolor sit.</h1>
@@ -84,16 +114,24 @@
                     Lorem ipsum, dolor sit amet consectetur adipisicing elit.
                     Molestias accusamus ullam magni.
                 </p>
-                <div class="menu__sort-controls">
-                    <label for="menu-sort">Order by</label>
-                    <select id="menu-sort" name="sort">
-                        <option value="">Original order</option>
-                        <optgroup
-                            label="Type"
-                            id="menu-type-sort-options"
-                        ></optgroup>
-                    </select>
-                </div>
+                <fieldset id="menu-sort" class="menu__sort-controls">
+                    <legend>Order by</legend>
+                    <div id="menu-type-sort-options" class="menu__sort-options">
+                        <label
+                            class="menu__sort-option"
+                            for="menu-sort-original"
+                        >
+                            <input
+                                id="menu-sort-original"
+                                type="radio"
+                                name="menu-sort"
+                                value="original"
+                                checked
+                            />
+                            <span>Original order</span>
+                        </label>
+                    </div>
+                </fieldset>
                 <div class="menu__grid">
                     <!-- Frodo Baggins -->
                     <div class="menu__item">
@@ -738,100 +776,6 @@
             <a href="our-story.html#contact">Contact</a>
         </footer>
 
-        <script>
-            document.getElementById("copyright-year").textContent =
-                new Date().getFullYear();
-
-            const menuGrid = document.querySelector(".menu__grid");
-            const menuSort = document.getElementById("menu-sort");
-            const typeSortOptions = document.getElementById(
-                "menu-type-sort-options",
-            );
-            const pizzas = Array.from(
-                menuGrid.querySelectorAll(".menu__item"),
-                (element, originalIndex) => ({
-                    element,
-                    originalIndex,
-                    type: element
-                        .querySelector(".item__type")
-                        .textContent.trim(),
-                }),
-            );
-
-            function orderPizzas() {
-                const selectedOption = menuSort.selectedOptions[0];
-                const sortBy = selectedOption.dataset.sortBy;
-                const selectedValue = selectedOption.dataset.sortValue;
-                const orderedPizzas = [...pizzas].sort((a, b) => {
-                    if (!sortBy) {
-                        return a.originalIndex - b.originalIndex;
-                    }
-
-                    return (
-                        Number(b[sortBy] === selectedValue) -
-                            Number(a[sortBy] === selectedValue) ||
-                        a.originalIndex - b.originalIndex
-                    );
-                });
-
-                menuGrid.replaceChildren(
-                    ...orderedPizzas.map((pizza) => pizza.element),
-                );
-            }
-
-            function addSortOptions(container, sortBy, values) {
-                values.forEach((value, index) => {
-                    const option = document.createElement("option");
-                    option.value = `${sortBy}-${index}`;
-                    option.dataset.sortBy = sortBy;
-                    option.dataset.sortValue = value;
-                    option.textContent = value;
-                    container.append(option);
-                });
-            }
-
-            addSortOptions(
-                typeSortOptions,
-                "type",
-                [...new Set(pizzas.map((pizza) => pizza.type))],
-            );
-            menuSort.addEventListener("change", orderPizzas);
-
-            const navbar = document.querySelector(".navbar");
-            const menuToggle = navbar.querySelector(".navbar__toggle");
-            const navbarMenu = navbar.querySelector(".navbar__menu");
-
-            function setNavigationOpen(isOpen) {
-                navbarMenu.classList.toggle("is-open", isOpen);
-                menuToggle.setAttribute("aria-expanded", String(isOpen));
-                menuToggle.setAttribute(
-                    "aria-label",
-                    isOpen ? "Close navigation menu" : "Open navigation menu",
-                );
-            }
-
-            navbar.classList.add("navbar--enhanced");
-            menuToggle.hidden = false;
-
-            menuToggle.addEventListener("click", () => {
-                setNavigationOpen(
-                    menuToggle.getAttribute("aria-expanded") !== "true",
-                );
-            });
-
-            navbarMenu.querySelectorAll("a").forEach((link) => {
-                link.addEventListener("click", () => setNavigationOpen(false));
-            });
-
-            document.addEventListener("keydown", (event) => {
-                if (
-                    event.key === "Escape" &&
-                    menuToggle.getAttribute("aria-expanded") === "true"
-                ) {
-                    setNavigationOpen(false);
-                    menuToggle.focus();
-                }
-            });
-        </script>
+        <script src="js/index.js"></script>
     </body>
 </html>
