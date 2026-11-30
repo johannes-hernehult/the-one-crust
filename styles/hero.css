@@ -20,12 +20,11 @@
     z-index: 1;
     background: radial-gradient(
         ellipse at center,
-        rgb(0 0 0 / 60%) 30%,
-        rgb(0 0 0 / 0%) 60%,
+        rgb(0 0 0 / 80%) 30%,
+        rgb(0 0 0 / 0%) 80%,
         transparent 100%
     );
 }
-
 
 .hero__content {
     position: absolute;
@@ -39,7 +38,10 @@
     color: var(--text-main-light);
 }
 
-.hero__content h1{
+.hero__content > h1 {
     color: var(--primary-light);
+}
 
+.hero__content .button {
+    margin-top: var(--gap-lg);
 }
