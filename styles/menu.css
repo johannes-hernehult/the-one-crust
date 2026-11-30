@@ -1,0 +1,17 @@
+.menu{
+
+}
+
+.menu__grid{
+    max-width: calc(var(--scale-8) * 25);
+    width: 100%;
+
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--gap-lg);
+
+}
+
+.menu__item{
+    grid-column: span 3;
+}
