@@ -9,6 +9,23 @@
     text-align: center;
 }
 
+.menu__sort-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--gap-sm);
+}
+
+.menu__sort-controls select {
+    padding: var(--padding-sm) var(--padding-md);
+    border: 1px solid var(--surface-3);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface-1);
+    color: var(--text-main);
+    font: inherit;
+}
+
 .menu__grid {
     width: 100%;
     max-width: calc(var(--scale-8) * 25);
