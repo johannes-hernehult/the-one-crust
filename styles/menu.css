@@ -36,6 +36,7 @@
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
+    object-position: 50% 80%;
     background-color: var(--surface-2);
 }
 
@@ -185,12 +186,12 @@
         left: var(--padding-lg);
     }
 
-    .item__info p{
+    .item__info p {
         margin-bottom: var(--padding-sm);
     }
 
-    .item__meta{
-      padding-top: var(--padding-sm);
+    .item__meta {
+        padding-top: var(--padding-sm);
     }
 }
 
