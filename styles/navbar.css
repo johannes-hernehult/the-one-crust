@@ -1,3 +1,4 @@
+/* === Layout / Containers === */
 .navbar {
     display: flex;
     align-items: center;
@@ -9,24 +10,17 @@
     display: contents;
 }
 
+/* === Component Blocks === */
 .navbar__theme-toggle {
     order: 1;
-    margin-right: auto;
-    padding: var(--padding-sm) var(--padding-md);
+    margin-inline-end: auto;
+    padding-block: var(--padding-sm);
+    padding-inline: var(--padding-md);
     border: var(--scale-1) solid var(--surface-3);
     border-radius: var(--radius-sm);
+    font-size: var(--text-sm);
     background-color: var(--surface-2);
     color: var(--text-main);
-    font-size: var(--text-sm);
-}
-
-.navbar__theme-toggle:hover {
-    background-color: var(--surface-3);
-}
-
-.navbar__theme-toggle:focus-visible {
-    outline: var(--scale-1) solid var(--primary);
-    outline-offset: var(--scale-1);
 }
 
 .navbar__link--menu {
@@ -41,6 +35,12 @@
     order: 4;
 }
 
+.logo-img {
+    display: block;
+    width: auto;
+    height: calc(var(--scale-8) * 1.5);
+}
+
 .navbar__link--faq {
     order: 5;
 }
@@ -51,7 +51,7 @@
 
 .navbar__cart {
     order: 7;
-    margin-left: auto;
+    margin-inline-start: auto;
 }
 
 .navbar__toggle {
@@ -59,12 +59,16 @@
     display: none;
 }
 
-.logo-img {
-    height: calc(var(--scale-8) * 1.5);
-    width: auto;
-    display: block;
+/* === States & Theme Modifiers === */
+.navbar__theme-toggle:hover {
+    background-color: var(--surface-3);
 }
 
+[data-theme="dark"] .logo-img {
+    filter: brightness(0) invert(1);
+}
+
+/* === Responsive & Reduced Motion === */
 @media (max-width: 40rem) {
     .navbar {
         position: relative;
@@ -72,7 +76,14 @@
         grid-template-columns: 1fr auto 1fr;
         align-items: center;
         column-gap: var(--gap-sm);
-        row-gap: 0;
+    }
+
+    .navbar__theme-toggle {
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: start;
+        order: initial;
+        margin-inline-end: 0;
     }
 
     .navbar__logo {
@@ -92,11 +103,11 @@
         flex-direction: column;
         justify-content: center;
         gap: var(--scale-2);
-        width: calc(var(--scale-7));
-        height: calc(var(--scale-7));
+        width: var(--scale-7);
+        height: var(--scale-7);
         padding: var(--padding-sm);
         border-radius: var(--radius-sm);
-        background: var(--surface-1);
+        background-color: var(--surface-1);
         color: var(--primary-dark);
     }
 
@@ -109,7 +120,7 @@
         width: 100%;
         height: 2px;
         border-radius: var(--radius-sm);
-        background: currentColor;
+        background-color: currentColor;
         transition:
             transform 150ms ease-in-out,
             opacity 150ms ease-in-out;
@@ -129,51 +140,34 @@
 
     .navbar__menu {
         position: absolute;
-        top: 100%;
-        left: calc(0px - var(--padding-md));
-        right: calc(0px - var(--padding-md));
+        inset-block-start: 100%;
+        inset-inline: calc(var(--padding-md) * -1);
         z-index: 1;
         display: flex;
         flex-direction: column;
         align-items: stretch;
-        gap: 0;
-        margin-top: var(--gap-sm);
+        margin-block-start: var(--scale-3);
         padding: var(--padding-md);
+        border-block-start: var(--scale-1) solid var(--surface-3);
         background-color: var(--surface-1);
-        border-top: var(--scale-1) solid var(--surface-3);
         box-shadow: 0 var(--scale-4) var(--scale-4) 0 var(--box-shadow);
-    }
-
-    .navbar__menu a {
-        text-align: center;
     }
 
     .navbar--enhanced .navbar__menu:not(.is-open) {
         display: none;
     }
 
-    .navbar__theme-toggle {
-        grid-column: 1;
-        grid-row: 1;
-        justify-self: start;
-        order: initial;
-        margin-right: 0;
-        padding-block: var(--padding-sm);
-    }
-
     .navbar__menu > a {
         order: initial;
         padding-block: var(--padding-sm);
+        text-align: center;
     }
 
     .navbar__cart {
-        margin-left: 0;
+        margin-inline-start: 0;
     }
 }
 
-[data-theme="dark"] .logo-img {
-    filter: brightness(0) invert(1);
-}
 @media (prefers-reduced-motion: reduce) {
     .navbar__toggle span {
         transition: none;

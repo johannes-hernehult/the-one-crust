@@ -1,3 +1,4 @@
+/* === Base Document & Typography === */
 html {
     scroll-behavior: smooth;
     font-family: var(--font-body);
@@ -7,60 +8,15 @@ html {
     color: var(--text-main);
 }
 
-body {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-}
-
-header {
-    padding-block: var(--padding-md);
-    padding-inline: var(--padding-lg);
-    box-shadow: 0 0 var(--scale-4) 0 var(--box-shadow);
-    background-color: var(--surface-1);
-}
-
-main {
-    display: flex;
-    flex-direction: column;
-    gap: calc(var(--gap-lg) * 3);
-}
-
-main > section {
-    padding-inline: var(--padding-lg);
-    padding-block: var(--padding-md);
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--scale-4);
-}
-
-footer {
-    padding-block: var(--padding-md);
-    padding-inline: var(--padding-lg);
-    box-shadow: 0 0 var(--scale-4) 0 var(--box-shadow);
-    background-color: var(--surface-1);
-    margin-top: auto;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: var(--gap-md);
-}
-
-footer p {
-    margin-inline: auto;
-}
-
 h1,
 h2,
 h3,
 h4 {
-    margin-bottom: 0.2em;
+    margin-block-end: 0.2em;
     font-family: var(--font-title);
     letter-spacing: 2px;
-    color: var(--primary-dark);
     text-align: center;
+    color: var(--primary-dark);
 }
 
 h1 {
@@ -95,25 +51,83 @@ a {
     font-weight: bold;
     text-decoration: none;
     color: var(--primary);
+    cursor: pointer;
 }
 
 a:hover {
     color: var(--primary-light);
 }
 
-button,
-input[type="submit"],
-a {
-    cursor: pointer;
+/* === Layout Containers === */
+body {
+    display: flex;
+    flex-direction: column;
 }
 
-input,
-textarea,
-button {
+header {
+    padding-block: var(--padding-md);
+    padding-inline: var(--padding-lg);
+    background-color: var(--surface-1);
+    box-shadow: 0 0 var(--scale-4) 0 var(--box-shadow);
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+}
+
+main > section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--gap-md);
+    width: 100%;
+    padding-block: clamp(var(--scale-7), 6vw, calc(var(--scale-8) * 1.5));
+    padding-inline: var(--padding-lg);
+}
+
+footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--gap-md);
+    margin-block-start: auto;
+    padding-block: var(--padding-md);
+    padding-inline: var(--padding-lg);
+    background-color: var(--surface-1);
+    box-shadow: 0 0 var(--scale-4) 0 var(--box-shadow);
+}
+
+footer p {
+    margin-inline: auto;
+}
+
+/* === Shared Components: Form Controls & Buttons === */
+form {
+    display: grid;
+    gap: var(--gap-md);
+    min-width: 0;
+    padding: clamp(var(--padding-lg), 3vw, var(--scale-6));
+    border: 1px solid var(--surface-3);
+    border-radius: var(--radius-lg);
+    background-color: var(--surface-1);
+    box-shadow: 0 var(--scale-2) var(--scale-4) var(--box-shadow);
+}
+
+:where(input:not([type="radio"], [type="checkbox"]), textarea) {
+    width: 100%;
+    min-width: 0;
     padding-block: var(--padding-sm);
     padding-inline: var(--padding-md);
-    border: none;
-    background-color: var(--surface-1);
+    border: 1px solid var(--surface-3);
+    border-radius: var(--radius-sm);
+    font-weight: normal;
+    background-color: var(--surface-2);
+    color: var(--text-main);
+}
+
+input[type="radio"] {
+    accent-color: var(--secondary-light);
 }
 
 textarea {
@@ -127,16 +141,43 @@ textarea::placeholder {
 
 .button,
 button {
-    padding-inline: var(--padding-lg);
     padding-block: var(--padding-md) calc(var(--padding-md) * 0.75);
-    line-height: 1;
+    padding-inline: var(--padding-lg);
+    border: none;
     border-radius: var(--radius-sm);
-    background-color: var(--secondary);
     font-weight: bold;
+    line-height: 1;
     text-transform: uppercase;
+    background-color: var(--secondary);
+    cursor: pointer;
     transition:
-        background 125ms ease-in-out,
+        background-color 125ms ease-in-out,
         color 125ms ease-in-out;
+}
+
+form > button[type="submit"] {
+    justify-self: start;
+}
+
+input[type="submit"] {
+    cursor: pointer;
+}
+
+/* === States & Modifiers === */
+:where(
+    a,
+    .button,
+    button,
+    input:not([type="radio"], [type="checkbox"]),
+    textarea
+):focus-visible {
+    outline: var(--scale-1) solid var(--primary);
+    outline-offset: var(--scale-1);
+}
+
+form > button[type="submit"]:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
 }
 
 .button--primary {
@@ -154,9 +195,10 @@ button {
     color: var(--text-main-light);
 }
 
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
+/* === Responsive & Reduced Motion === */
+@media (max-width: 48rem) {
+    form > button[type="submit"] {
+        justify-self: stretch;
     }
 }
 
@@ -167,17 +209,14 @@ button {
 
     header {
         position: sticky;
-        top: 0;
+        inset-block-start: 0;
         z-index: 3;
     }
 
     header,
+    main > section,
     footer {
         padding-inline: var(--padding-md);
-    }
-
-    main {
-        gap: calc(var(--gap-lg) * 2);
     }
 
     footer {
@@ -189,5 +228,16 @@ button {
         order: 1;
         margin-inline: 0;
         text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .button,
+    button {
+        transition: none;
     }
 }
