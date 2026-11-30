@@ -1,23 +1,27 @@
 html {
     font-family: var(--font-body);
-    letter-spacing: 1px;
     font-size: var(--text-md);
+    letter-spacing: 1px;
+    background-color: var(--surface-2);
 }
 
 h1,
 h2,
 h3,
 h4 {
+    margin-bottom: 0.2em;
     font-family: var(--font-title);
     letter-spacing: 2px;
-    margin-bottom: 0.2em;
 }
+
 h1 {
     font-size: var(--title-lg);
 }
+
 h2 {
     font-size: var(--title-md);
 }
+
 h3 {
     font-size: var(--title-sm);
 }
@@ -26,9 +30,44 @@ p,
 a,
 button,
 input,
-textare,
+textarea,
 span,
 label {
     font: inherit;
     line-height: 1.6;
+    letter-spacing: inherit;
+}
+
+a {
+    font-weight: bold;
+    text-decoration: none;
+    color: var(--primary);
+}
+
+a:hover {
+    color: var(--primary-light);
+}
+
+button,
+input[type="submit"],
+a {
+    cursor: pointer;
+}
+
+input,
+textarea,
+button {
+    padding-block: var(--padding-sm);
+    padding-inline: var(--padding-md);
+    border: none;
+    background-color: var(--surface-1);
+}
+
+textarea {
+    max-height: calc(var(--scale-8) * 4);
+    resize: vertical;
+}
+
+textarea::placeholder {
+    letter-spacing: inherit;
 }
