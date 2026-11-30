@@ -112,6 +112,35 @@ textarea::placeholder {
     letter-spacing: inherit;
 }
 
+.button,
+button {
+    padding-inline: var(--padding-lg);
+    padding-block: var(--padding-md) calc(var(--padding-md) * 0.75);
+    line-height: 1;
+    border-radius: var(--radius-sm);
+    background-color: var(--secondary);
+    font-weight: bold;
+    text-transform: uppercase;
+    transition:
+        background 125ms ease-in-out,
+        color 125ms ease-in-out;
+}
+
+.button--primary {
+    background-color: var(--secondary-dark);
+    color: var(--text-main-light);
+}
+
+.button--primary:hover {
+    background-color: var(--secondary);
+    color: var(--text-main-light);
+}
+
+.button--primary:active {
+    background-color: var(--secondary-dark);
+    color: var(--text-main-light);
+}
+
 @media (max-width: 40rem) {
     header,
     footer {
