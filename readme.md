@@ -2,7 +2,7 @@
 
 A multi-page website for **The One Crust**, a Middle-earth pizzeria with two branches: a hobbit-run kitchen in **Bree** and a volcanic hearth run by half-orcs in **Mordor**. Built with semantic HTML, modular CSS, and vanilla JavaScript—no frameworks or build step required.
 
-**Live Demo:** [johannes-hernehult.github.io/the-one-crust](https://johannes-hernehult.github.io/the-one-crust/)
+**Live Demo:** [https://the-one-crust.netlify.app/](https://the-one-crust.netlify.app/)
 
 ## Features
 
