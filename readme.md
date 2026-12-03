@@ -32,13 +32,3 @@ the-one-crust/
     ├── our-story.js    # Story page interactions
     └── order.js        # Cart summary & pickup/table booking logic
 ```
-
-## Local Development & Deployment
-
-1. Clone the repository:
-   ```bash
-   git clone [https://github.com/johannes-hernehult/the-one-crust.git](https://github.com/johannes-hernehult/the-one-crust.git)
-   cd the-one-crust
-   ```
-2. Open `index.html` directly in your browser or serve the directory locally (for example, using VS Code Live Server or `npx serve .`).
-3. Deployed as a static site via **GitHub Pages** from the repository root (`/`).
